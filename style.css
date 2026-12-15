@@ -1,0 +1,250 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071f19;
+    color: #ffffff;
+    direction: rtl;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #0b2b21;
+    border-bottom: 1px solid #b99a50;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d6b45b;
+}
+
+button {
+    background: #d6b45b;
+    color: #071f19;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero p {
+    color: #d6b45b;
+    margin: 15px 0;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin: 20px 0;
+}
+
+.hero h2 {
+    color: #d6b45b;
+    font-size: 30px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    padding: 30px 8%;
+}
+
+.service {
+    background: #10372a;
+    border: 1px solid #b99a50;
+    border-radius: 18px;
+    padding: 35px 20px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.service:hover {
+    transform: translateY(-5px);
+    background: #174535;
+}
+
+.service span {
+    font-size: 40px;
+}
+
+.service h3 {
+    color: #d6b45b;
+    margin: 15px 0;
+}
+
+.service p {
+    color: #d4d4d4;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #d6b45b;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+/* تصميم قارئ القرآن الكريم */
+
+#quranReader {
+    margin-top: 25px;
+    padding: 20px;
+    background: #071f19;
+    border: 1px solid #d6b45b;
+    border-radius: 15px;
+}
+
+#surahSelect {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: #10372a;
+    color: white;
+    border: 1px solid #d6b45b;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+#quranText {
+    color: #ffffff;
+    font-size: 20px;
+    line-height: 2.3;
+    text-align: center;
+}
+
+#quranText p {
+    padding: 12px;
+    margin: 10px 0;
+    background: #10372a;
+    border-radius: 10px;
+    border-bottom: 1px solid #d6b45b;
+}
+.quran-search {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+#quranSearch {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    background: #10372a;
+    color: white;
+    border: 1px solid #d6b45b;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+#quranSearch::placeholder {
+    color: #c5c5c5;
+}
+
+#searchQuranBtn {
+    padding: 12px 20px;
+    background: #d6b45b;
+    color: #071f19;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#searchResults {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#searchResults button {
+    padding: 12px;
+    background: #10372a;
+    color: white;
+    border: 1px solid #d6b45b;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: right;
+    line-height: 1.8;
+}
+
+#searchResults button:hover {
+    background: #18513c;
+}
+#prayerTimes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#prayerTimes p {
+    background: #071f19;
+    border: 1px solid #d6b45b;
+    border-radius: 12px;
+    padding: 15px 8px;
+    color: white;
+    text-align: center;
+    font-size: 17px;
+    margin: 0;
+}
+
+#nextPrayer {
+    color: #d6b45b;
+    text-align: center;
+    margin-top: 20px;
+}
+.next-prayer-active {
+    background: #d6b45b;
+    color: #071f19 !important;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(214, 180, 91, 0.3);
+}
+#qiblaSection {
+    text-align: center;
+}
+
+#qiblaDirection {
+    color: #d6b45b;
+    font-size: 40px;
+    margin: 20px 0;
+}
+
+#qiblaText {
+    color: white;
+    line-height: 1.8;
+}
+#hijriSection {
+    text-align: center;
+}
+
+#hijriDate {
+    color: #d6b45b;
+    font-size: 25px;
+    margin: 20px 0;
+}

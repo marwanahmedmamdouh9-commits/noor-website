@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOOR | نور</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">☾ NOOR</div>
+        <button id="languageBtn">English</button>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p>رفيقك اليومي للعبادة</p>
+
+            <h1>السلام عليكم ورحمة الله</h1>
+
+            <h2>أهلاً بك في نور</h2>
+
+            <p>اجعل يومك عامراً بالصلاة والذكر.</p>
+<div class="service">
+    <span>📖</span>
+    <h3>القرآن الكريم</h3>
+
+    <button id="quranBtn">افتح القرآن الكريم</button>
+<div class="quran-search">
+    <input
+        type="text"
+        id="quranSearch"
+        placeholder="ابحث باسم السورة أو بكلمة من آية..."
+    >
+    <button id="searchQuranBtn">بحث</button>
+</div>
+
+<div id="searchResults"></div>
+   <select id="surahSelect">
+    <option value="">اختر السورة</option>
+</select>
+
+        <h3 id="surahTitle">اسم السورة</h3>
+        <button id="favoriteBtn">⭐ أضف إلى المفضلة</button>
+
+<div id="favoritesSection">
+    <h3>⭐ السور المفضلة</h3>
+    <div id="favoritesList"></div>
+</div>
+<audio
+    id="quranAudio"
+    src="https://server8.mp3quran.net/afs/001.mp3"
+    controls
+    preload="metadata"
+    style="width:100%; margin:15px 0;">
+</audio>
+<div id="quranText"></div>
+
+<div class="quran-navigation">
+    <button id="prevSurahBtn">السورة السابقة</button>
+    <button id="nextSurahBtn">السورة التالية</button>
+</div>
+    </div>
+</div>
+</section>
+
+<div class="service" id="prayerSection">
+    <span>🕌</span>
+    <h3>مواقيت الصلاة</h3>
+
+    <p id="locationText">اضغط لتحديد موقعك</p>
+
+    <button id="locationBtn">تحديد موقعي</button>
+
+    <div id="prayerTimes">
+        <p>الفجر: --:--</p>
+        <p>الشروق: --:--</p>
+        <p>الظهر: --:--</p>
+        <p>العصر: --:--</p>
+        <p>المغرب: --:--</p>
+        <p>العشاء: --:--</p>
+    </div>
+
+    <h3 id="nextPrayer">الصلاة القادمة: --</h3>
+    <p id="prayerCountdown">الوقت المتبقي: --:--:--</p>
+    <button id="prayerAlertBtn">🔔 تفعيل تنبيهات الصلاة</button>
+
+<p id="alertStatus">التنبيهات غير مفعّلة</p>
+</div>
+<div class="service" id="qiblaSection">
+    <span>🕋</span>
+    <h3>اتجاه القبلة</h3>
+
+    <p id="qiblaText">اضغط لمعرفة اتجاه القبلة</p>
+
+    <button id="qiblaBtn">تحديد اتجاه القبلة</button>
+
+    <h2 id="qiblaDirection">--°</h2>
+    <p>درجة الاتجاه من الشمال</p>
+</div>
+<div class="service" id="hijriSection">
+    <span>🌙</span>
+    <h3>التقويم الهجري</h3>
+
+    <h2 id="hijriDate">جاري تحميل التاريخ...</h2>
+
+    <p>التاريخ الهجري اليوم</p>
+</div>
+
+<div class="service">
+    <span>📿</span>
+    <h3>المسبحة الإلكترونية</h3>
+
+    <p>عدد التسبيحات:</p>
+
+    <h2 id="counter">0</h2>
+
+    <button id="tasbeehBtn">سبّح الآن</button>
+
+    <button id="resetBtn">إعادة التصفير</button>
+</div>
+
+<div class="service">
+    <span>🤲</span>
+    <h3>أذكار الصباح والمساء</h3>
+
+    <button id="morningBtn">أذكار الصباح</button>
+    <button id="eveningBtn">أذكار المساء</button>
+
+<h3 id="zekrTitle">اختر نوع الأذكار</h3>
+
+<p id="zekrText"></p>
+
+<p id="zekrProgress">التكرار: 0 / 3</p>
+
+<button id="repeatZekrBtn">تم التكرار</button>
+
+<button id="nextZekrBtn">الذكر التالي</button>
+    </main>
+
+    <footer>
+        <p>NOOR © 2026 - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
