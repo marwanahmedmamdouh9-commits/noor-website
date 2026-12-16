@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     tasbeehBtn.addEventListener("click", function () {
         count++;
-        
         counter.textContent = count;
         localStorage.setItem("tasbeehCount", count);
     });
@@ -858,4 +857,15 @@ document.getElementById("languageBtn").addEventListener("click", translateMore);
 translateMore();
 function prayerText(arabic, english) {
     return currentLanguage === "ar" ? arabic : english;
+}
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/noor-website/service-worker.js")
+            .then(function () {
+                console.log("NOOR Service Worker activated");
+            })
+            .catch(function (error) {
+                console.log("Service Worker error:", error);
+            });
+    });
 }
