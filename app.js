@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     tasbeehBtn.addEventListener("click", function () {
         count++;
+        
         counter.textContent = count;
         localStorage.setItem("tasbeehCount", count);
     });
@@ -592,7 +593,7 @@ window.prayerTimer = setInterval(updatePrayerCountdown, 1000);
 
 } // نهاية getCurrentPosition try
 
-} catch (error) {
+ catch (error) {
     locationText.textContent = prayerText(
         "حدث خطأ أثناء تحميل مواقيت الصلاة.",
         "An error occurred while loading prayer times."
@@ -605,9 +606,7 @@ window.prayerTimer = setInterval(updatePrayerCountdown, 1000);
         "Please allow your browser to access your location."
     );
 });
-
 });
-
 function convertTo12Hour(time) {
     const [hours, minutes] = time.split(" ")[0].split(":").map(Number);
 
