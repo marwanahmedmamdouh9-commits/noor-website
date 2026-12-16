@@ -650,3 +650,60 @@ function applyLanguage() {
 document.getElementById("languageBtn").addEventListener("click", changeLanguage);
 
 applyLanguage();
+// ترجمة باقي واجهة NOOR
+function translateMore() {
+    const ar = currentLanguage === "ar";
+
+    const text = {
+        quran: ar ? "القرآن الكريم" : "The Holy Quran",
+        openQuran: ar ? "افتح القرآن الكريم" : "Open Quran",
+        search: ar ? "بحث" : "Search",
+        chooseSurah: ar ? "اختر السورة" : "Choose a Surah",
+        favorite: ar ? "⭐ أضف إلى المفضلة" : "⭐ Add to Favorites",
+        favorites: ar ? "⭐ السور المفضلة" : "⭐ Favorite Surahs",
+        previous: ar ? "السورة السابقة" : "Previous Surah",
+        next: ar ? "السورة التالية" : "Next Surah",
+        prayer: ar ? "مواقيت الصلاة" : "Prayer Times",
+        location: ar ? "تحديد موقعي" : "Find My Location",
+        qibla: ar ? "اتجاه القبلة" : "Qibla Direction",
+        findQibla: ar ? "تحديد اتجاه القبلة" : "Find Qibla Direction",
+        hijri: ar ? "التقويم الهجري" : "Hijri Calendar",
+        tasbeeh: ar ? "المسبحة الإلكترونية" : "Digital Tasbeeh",
+        tasbeehNow: ar ? "سبّح الآن" : "Count Tasbeeh",
+        reset: ar ? "إعادة التصفير" : "Reset",
+        azkar: ar ? "أذكار الصباح والمساء" : "Morning & Evening Azkar",
+        morning: ar ? "أذكار الصباح" : "Morning Azkar",
+        evening: ar ? "أذكار المساء" : "Evening Azkar",
+        repeated: ar ? "تم التكرار" : "Repeated",
+        nextZekr: ar ? "الذكر التالي" : "Next Zekr"
+    };
+
+    document.querySelector(".service h3").textContent = text.quran;
+    document.getElementById("quranBtn").textContent = text.openQuran;
+    document.getElementById("searchQuranBtn").textContent = text.search;
+    document.querySelector("#surahSelect option").textContent = text.chooseSurah;
+    document.getElementById("favoriteBtn").textContent = text.favorite;
+    document.querySelector("#favoritesSection h3").textContent = text.favorites;
+    document.getElementById("prevSurahBtn").textContent = text.previous;
+    document.getElementById("nextSurahBtn").textContent = text.next;
+
+    document.querySelector("#prayerSection h3").textContent = text.prayer;
+    document.getElementById("locationBtn").textContent = text.location;
+
+    document.querySelector("#qiblaSection h3").textContent = text.qibla;
+    document.getElementById("qiblaBtn").textContent = text.findQibla;
+
+    document.querySelector("#hijriSection h3").textContent = text.hijri;
+
+    document.getElementById("tasbeehBtn").textContent = text.tasbeehNow;
+    document.getElementById("resetBtn").textContent = text.reset;
+
+    document.getElementById("morningBtn").textContent = text.morning;
+    document.getElementById("eveningBtn").textContent = text.evening;
+    document.getElementById("repeatZekrBtn").textContent = text.repeated;
+    document.getElementById("nextZekrBtn").textContent = text.nextZekr;
+}
+
+document.getElementById("languageBtn").addEventListener("click", translateMore);
+
+translateMore();
