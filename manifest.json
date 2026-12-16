@@ -1,13 +1,26 @@
 {
-  "background_color": "#0b2e24",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "NOOR | نور",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "NOOR",
-  "start_url": "/",
-  "theme_color": "#0b2e24",
   "id": "/noor-website/",
-  "description": "NOOR is an Islamic app for Quran, prayer times, daily Adhkar, Qibla direction and digital Tasbeeh."
+  "name": "NOOR | نور",
+  "short_name": "NOOR",
+  "description": "NOOR is an Islamic app for Quran, prayer times, daily Adhkar, Qibla direction and digital Tasbeeh.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/noor-website/",
+  "scope": "/noor-website/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b2e24",
+  "theme_color": "#0b2e24",
+  "icons": [
+    {
+      "src": "/noor-website/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/noor-website/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
