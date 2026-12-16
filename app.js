@@ -600,3 +600,53 @@ prayerAlertBtn.addEventListener("click", async function () {
         alertStatus.textContent = "لم يتم السماح بالتنبيهات.";
     }
 });
+// نظام اللغة العربية والإنجليزية
+const translations = {
+    ar: {
+        welcome: "أهلاً بك في نور",
+        greeting: "السلام عليكم ورحمة الله",
+        subtitle: "رفيقك اليومي للعبادة",
+        description: "اجعل يومك عامراً بالصلاة والذكر.",
+        language: "English"
+    },
+    en: {
+        welcome: "Welcome to NOOR",
+        greeting: "Peace be upon you",
+        subtitle: "Your daily companion for worship",
+        description: "Fill your day with prayer and remembrance.",
+        language: "العربية"
+    }
+};
+
+let currentLanguage = localStorage.getItem("noorLanguage") || "ar";
+
+function changeLanguage() {
+    currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+    localStorage.setItem("noorLanguage", currentLanguage);
+    applyLanguage();
+}
+
+function applyLanguage() {
+    const isArabic = currentLanguage === "ar";
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = isArabic ? "rtl" : "ltr";
+
+    document.getElementById("languageBtn").textContent =
+        translations[currentLanguage].language;
+
+    document.querySelector(".hero > p").textContent =
+        translations[currentLanguage].subtitle;
+
+    document.querySelector(".hero h1").textContent =
+        translations[currentLanguage].greeting;
+
+    document.querySelector(".hero h2").textContent =
+        translations[currentLanguage].welcome;
+
+    document.querySelector(".hero h2").nextElementSibling.textContent =
+        translations[currentLanguage].description;
+}
+
+document.getElementById("languageBtn").addEventListener("click", changeLanguage);
+
+applyLanguage();
