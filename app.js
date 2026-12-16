@@ -1,6 +1,6 @@
+let currentLanguage = localStorage.getItem("noorLanguage") || "ar";
+let count = Number(localStorage.getItem("tasbeehCount")) || 0;
 document.addEventListener("DOMContentLoaded", function () {
-
-    let count = Number(localStorage.getItem("tasbeehCount")) || 0;
 
     const counter = document.getElementById("counter");
     const tasbeehBtn = document.getElementById("tasbeehBtn");
@@ -45,7 +45,9 @@ let zekrIndex = 0;
 function showZekr() {
     if (currentAzkar.length === 0) return;
 
-    zekrTitle.textContent = "الذكر " + (zekrIndex + 1);
+    zekrTitle.textContent = currentLanguage === "ar"
+    ? "الذكر " + (zekrIndex + 1)
+    : "Zekr " + (zekrIndex + 1);
     zekrText.textContent = currentAzkar[zekrIndex];
 
     repeatCount = 0;
@@ -77,8 +79,9 @@ let repeatCount = 0;
 let targetCount = 3;
 
 function updateProgress() {
-    zekrProgress.textContent =
-        "التكرار: " + repeatCount + " / " + targetCount;
+    zekrProgress.textContent = currentLanguage === "ar"
+        ? "التكرار: " + repeatCount + " / " + targetCount
+        : "Repetitions: " + repeatCount + " / " + targetCount;
 }
 
 repeatZekrBtn.addEventListener("click", function () {
@@ -108,7 +111,7 @@ surahSelect.addEventListener("change", function () {
         loadSurah(number);
     }
 });
-const surahNames = [
+const surahNamesAr = [
     "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة",
     "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
     "هود", "يوسف", "الرعد", "إبراهيم", "الحجر",
@@ -134,12 +137,64 @@ const surahNames = [
     "المسد", "الإخلاص", "الفلق", "الناس"
 ];
 
-surahNames.forEach(function(name, index) {
-    const option = document.createElement("option");
-    option.value = index + 1;
-    option.textContent = name;
-    surahSelect.appendChild(option);
-});
+const surahNamesEn = [
+    "Al-Fatihah", "Al-Baqarah", "Aal-Imran", "An-Nisa",
+    "Al-Maidah", "Al-Anam", "Al-Araf", "Al-Anfal",
+    "At-Tawbah", "Yunus", "Hud", "Yusuf", "Ar-Rad",
+    "Ibrahim", "Al-Hijr", "An-Nahl", "Al-Isra",
+    "Al-Kahf", "Maryam", "Ta-Ha", "Al-Anbiya",
+    "Al-Hajj", "Al-Muminun", "An-Nur", "Al-Furqan",
+    "Ash-Shuara", "An-Naml", "Al-Qasas", "Al-Ankabut",
+    "Ar-Rum", "Luqman", "As-Sajdah", "Al-Ahzab",
+    "Saba", "Fatir", "Ya-Sin", "As-Saffat", "Sad",
+    "Az-Zumar", "Ghafir", "Fussilat", "Ash-Shura",
+    "Az-Zukhruf", "Ad-Dukhan", "Al-Jathiyah", "Al-Ahqaf",
+    "Muhammad", "Al-Fath", "Al-Hujurat", "Qaf",
+    "Adh-Dhariyat", "At-Tur", "An-Najm", "Al-Qamar",
+    "Ar-Rahman", "Al-Waqiah", "Al-Hadid", "Al-Mujadilah",
+    "Al-Hashr", "Al-Mumtahanah", "As-Saff", "Al-Jumuah",
+    "Al-Munafiqun", "At-Taghabun", "At-Talaq", "At-Tahrim",
+    "Al-Mulk", "Al-Qalam", "Al-Haqqah", "Al-Maarij",
+    "Nuh", "Al-Jinn", "Al-Muzzammil", "Al-Muddaththir",
+    "Al-Qiyamah", "Al-Insan", "Al-Mursalat", "An-Naba",
+    "An-Naziat", "Abasa", "At-Takwir", "Al-Infitar",
+    "Al-Mutaffifin", "Al-Inshiqaq", "Al-Buruj", "At-Tariq",
+    "Al-Ala", "Al-Ghashiyah", "Al-Fajr", "Al-Balad",
+    "Ash-Shams", "Al-Layl", "Ad-Duha", "Ash-Sharh",
+    "At-Tin", "Al-Alaq", "Al-Qadr", "Al-Bayyinah",
+    "Az-Zalzalah", "Al-Adiyat", "Al-Qariah", "At-Takathur",
+    "Al-Asr", "Al-Humazah", "Al-Fil", "Quraysh",
+    "Al-Maun", "Al-Kawthar", "Al-Kafirun", "An-Nasr",
+    "Al-Masad", "Al-Ikhlas", "Al-Falaq", "An-Nas"
+];
+
+function updateSurahList() {
+    const names = currentLanguage === "ar"
+        ? surahNamesAr
+        : surahNamesEn;
+
+    surahSelect.innerHTML = "";
+
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = currentLanguage === "ar"
+        ? "اختر السورة"
+        : "Choose a Surah";
+
+    placeholder.selected = true;
+    placeholder.disabled = true;
+
+    surahSelect.appendChild(placeholder);
+
+    names.forEach(function(name, index) {
+        const option = document.createElement("option");
+        option.value = index + 1;
+        option.textContent = name;
+        surahSelect.appendChild(option);
+    });
+}
+
+updateSurahList();
 const surahTitle = document.getElementById("surahTitle");
 const prevSurahBtn = document.getElementById("prevSurahBtn");
 const nextSurahBtn = document.getElementById("nextSurahBtn");
@@ -148,7 +203,10 @@ async function loadSurah(number) {
     if (number < 1 || number > 114) return;
 
     surahSelect.value = number;
-    quranText.textContent = "جاري تحميل السورة...";
+    quranText.textContent = prayerText(
+    "جاري تحميل السورة...",
+    "Loading Surah..."
+);
 
     try {
         const response = await fetch(
@@ -161,7 +219,13 @@ async function loadSurah(number) {
             throw new Error("تعذر تحميل السورة");
         }
 
-        surahTitle.textContent = "سورة " + data.data.name;
+const names = currentLanguage === "ar"
+    ? surahNamesAr
+    : surahNamesEn;
+
+surahTitle.textContent = currentLanguage === "ar"
+    ? "سورة " + names[number - 1]
+    : "Surah " + names[number - 1];
         quranText.innerHTML = "";
 const quranAudio = document.getElementById("quranAudio");
 
@@ -179,7 +243,10 @@ quranAudio.load();
         });
 
     } catch (error) {
-        quranText.textContent = "تعذر تحميل السورة. تحقق من الإنترنت.";
+    quranText.textContent = prayerText(
+    "تعذر تحميل السورة. تحقق من الإنترنت.",
+    "Unable to load Surah. Please check your internet connection."
+);
     }
 }
 
@@ -201,23 +268,34 @@ searchQuranBtn.addEventListener("click", async function () {
 
     searchResults.innerHTML = "";
 
-    if (!query) {
-        searchResults.textContent = "اكتب اسم السورة أو كلمة من آية.";
-        return;
-    }
+if (!query) {
+    searchResults.textContent = prayerText(
+        "اكتب اسم السورة أو كلمة من آية.",
+        "Enter a Surah name or a word from an Ayah."
+    );
+    return;
+}
+const names = currentLanguage === "ar"
+    ? surahNamesAr
+    : surahNamesEn;
 
-    const matchingSurahs = surahNames
-        .map((name, index) => ({ name, number: index + 1 }))
-        .filter(surah => surah.name.includes(query));
+const matchingSurahs = names
+    .map((name, index) => ({ name, number: index + 1 }))
+    .filter(surah => surah.name.toLowerCase().includes(query.toLowerCase()));
 
-    matchingSurahs.forEach(surah => {
-        const button = document.createElement("button");
-        button.textContent = "سورة " + surah.name;
-        button.addEventListener("click", function () {
-            loadSurah(surah.number);
-        });
-        searchResults.appendChild(button);
+matchingSurahs.forEach(surah => {
+    const button = document.createElement("button");
+
+    button.textContent = currentLanguage === "ar"
+        ? "سورة " + surah.name
+        : "Surah " + surah.name;
+
+    button.addEventListener("click", function () {
+        loadSurah(surah.number);
     });
+
+    searchResults.appendChild(button);
+});
 
     try {
         const response = await fetch(
@@ -246,7 +324,10 @@ searchQuranBtn.addEventListener("click", async function () {
     }
 
     if (searchResults.innerHTML === "") {
-        searchResults.textContent = "لم يتم العثور على نتائج.";
+        searchResults.textContent = prayerText(
+    "لم يتم العثور على نتائج.",
+    "No results found."
+);
     }
 });
 // نظام السور المفضلة
@@ -260,17 +341,20 @@ let favorites = JSON.parse(
 function showFavorites() {
     favoritesList.innerHTML = "";
 
-    if (favorites.length === 0) {
-        favoritesList.textContent = "لا توجد سور مفضلة حتى الآن.";
-        return;
-    }
+if (favorites.length === 0) {
+    favoritesList.textContent = prayerText(
+        "لا توجد سور مفضلة حتى الآن.",
+        "No favorite Surahs yet."
+    );
+    return;
+}
 
     favorites.forEach(function (number) {
         const item = document.createElement("div");
 
         const openBtn = document.createElement("button");
-        openBtn.textContent = "📖 " + surahNames[number - 1];
-
+const names = currentLanguage === "ar" ? surahNamesAr : surahNamesEn;
+openBtn.textContent = "📖 " + names[number - 1];
         openBtn.addEventListener("click", function () {
             loadSurah(number);
         });
@@ -299,12 +383,18 @@ favoriteBtn.addEventListener("click", function () {
     const number = Number(surahSelect.value);
 
     if (!number) {
-        alert("اختر سورة أولاً");
+        alert(prayerText(
+    "اختر سورة أولاً",
+    "Please select a Surah first."
+));
         return;
     }
 
     if (favorites.includes(number)) {
-        alert("السورة موجودة بالفعل في المفضلة");
+        alert(prayerText(
+    "السورة موجودة بالفعل في المفضلة",
+    "This Surah is already in your favorites."
+));
         return;
     }
 
@@ -316,7 +406,10 @@ favoriteBtn.addEventListener("click", function () {
     );
 
     showFavorites();
-    alert("تمت إضافة السورة إلى المفضلة ⭐");
+    alert(prayerText(
+    "تمت إضافة السورة إلى المفضلة ⭐",
+    "Surah added to favorites ⭐"
+));
 });
 
 showFavorites();
@@ -329,10 +422,13 @@ const nextPrayer = document.getElementById("nextPrayer");
 
 locationBtn.addEventListener("click", function () {
 
-    locationText.textContent = "جاري تحديد موقعك...";
+    locationText.textContent = prayerText("جاري تحديد موقعك...", "Detecting your location...");
 
     if (!navigator.geolocation) {
-        locationText.textContent = "المتصفح لا يدعم تحديد الموقع.";
+        locationText.textContent = prayerText(
+    "المتصفح لا يدعم تحديد الموقع.",
+    "Your browser does not support location services."
+);
         return;
     }
 
@@ -354,14 +450,14 @@ locationBtn.addEventListener("click", function () {
 
             const timings = result.data.timings;
 
-            const prayers = [
-                ["Fajr", "الفجر"],
-                ["Sunrise", "الشروق"],
-                ["Dhuhr", "الظهر"],
-                ["Asr", "العصر"],
-                ["Maghrib", "المغرب"],
-                ["Isha", "العشاء"]
-            ];
+const prayers = [
+    ["Fajr", prayerText("الفجر", "Fajr")],
+    ["Sunrise", prayerText("الشروق", "Sunrise")],
+    ["Dhuhr", prayerText("الظهر", "Dhuhr")],
+    ["Asr", prayerText("العصر", "Asr")],
+    ["Maghrib", prayerText("المغرب", "Maghrib")],
+    ["Isha", prayerText("العشاء", "Isha")]
+];
 
             prayerTimes.innerHTML = "";
 
@@ -372,7 +468,10 @@ p.textContent = prayer[1] + ": " + time12;
                 prayerTimes.appendChild(p);
             });
 
-            locationText.textContent = "تم تحديد موقعك بنجاح ✅";
+            locationText.textContent = prayerText(
+    "تم تحديد موقعك بنجاح ✅",
+    "Your location was detected successfully ✅"
+);
             try {
     const cityResponse = await fetch(
         `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=ar`
@@ -385,17 +484,19 @@ p.textContent = prayer[1] + ": " + time12;
     locationText.textContent = "📍 موقعك الحالي: " + city;
 
 } catch (error) {
-    locationText.textContent = "📍 تم تحديد موقعك بنجاح";
+    locationText.textContent = prayerText(
+    "📍 تم تحديد موقعك بنجاح",
+    "📍 Your location was detected successfully"
+);
 }
 
-            const nextPrayers = [
-                ["Fajr", "الفجر"],
-                ["Dhuhr", "الظهر"],
-                ["Asr", "العصر"],
-                ["Maghrib", "المغرب"],
-                ["Isha", "العشاء"]
-            ];
-
+const nextPrayers = [
+    ["Fajr", prayerText("الفجر", "Fajr")],
+    ["Dhuhr", prayerText("الظهر", "Dhuhr")],
+    ["Asr", prayerText("العصر", "Asr")],
+    ["Maghrib", prayerText("المغرب", "Maghrib")],
+    ["Isha", prayerText("العشاء", "Isha")]
+];
             const now = new Date();
             const currentMinutes = now.getHours() * 60 + now.getMinutes();
 
@@ -409,7 +510,10 @@ for (const prayer of nextPrayers) {
     const prayerMinutes = hours * 60 + minutes;
 
     if (prayerMinutes > currentMinutes) {
-        nextPrayer.textContent = "⭐ الصلاة القادمة: " + prayer[1];
+        nextPrayer.textContent = prayerText(
+    "⭐ الصلاة القادمة: " + prayer[1],
+    "⭐ Next Prayer: " + prayer[1]
+);
         nextPrayer.classList.add("next-prayer-active");
 
         nextPrayerTime = new Date();
@@ -422,7 +526,10 @@ for (const prayer of nextPrayers) {
 }
 
 if (!found) {
-    nextPrayer.textContent = "⭐ الصلاة القادمة: الفجر غدًا";
+    nextPrayer.textContent = prayerText(
+    "⭐ الصلاة القادمة: الفجر غدًا",
+    "⭐ Next Prayer: Fajr tomorrow"
+);
     nextPrayer.classList.add("next-prayer-active");
 
     nextPrayerTime = new Date();
@@ -447,7 +554,10 @@ function updatePrayerCountdown() {
 
     if (difference <= 0) {
 
-        prayerCountdown.textContent = "حان الآن موعد الصلاة";
+        prayerCountdown.textContent = prayerText(
+    "حان الآن موعد الصلاة",
+    "It is prayer time now"
+);
 
         if (prayerAlertsEnabled && !prayerAlertSent) {
 
@@ -466,30 +576,45 @@ function updatePrayerCountdown() {
     const minutes = Math.floor((difference % 3600000) / 60000);
     const seconds = Math.floor((difference % 60000) / 1000);
 
-    prayerCountdown.textContent =
-        "⏳ متبقي على صلاة " + nextPrayerName + ": " +
-        String(hours).padStart(2, "0") + ":" +
-        String(minutes).padStart(2, "0") + ":" +
-        String(seconds).padStart(2, "0");
+prayerCountdown.textContent =
+    currentLanguage === "ar"
+        ? "⏳ متبقي على صلاة " + nextPrayerName + ": " +
+          String(hours).padStart(2, "0") + ":" +
+          String(minutes).padStart(2, "0") + ":" +
+          String(seconds).padStart(2, "0")
+        : "⏳ Time until " + nextPrayerName + ": " +
+          String(hours).padStart(2, "0") + ":" +
+          String(minutes).padStart(2, "0") + ":" +
+          String(seconds).padStart(2, "0");
 }
-
 updatePrayerCountdown();
 window.prayerTimer = setInterval(updatePrayerCountdown, 1000);
 
+} // نهاية getCurrentPosition try
 
-        } catch (error) {
-            locationText.textContent = "حدث خطأ أثناء تحميل مواقيت الصلاة.";
-        }
+} catch (error) {
+    locationText.textContent = prayerText(
+        "حدث خطأ أثناء تحميل مواقيت الصلاة.",
+        "An error occurred while loading prayer times."
+    );
+}
 
-    }, function () {
-        locationText.textContent = "اسمح للمتصفح بالوصول إلى موقعك.";
-    });
+}, function () {
+    locationText.textContent = prayerText(
+        "اسمح للمتصفح بالوصول إلى موقعك.",
+        "Please allow your browser to access your location."
+    );
+});
 
 });
+
 function convertTo12Hour(time) {
     const [hours, minutes] = time.split(" ")[0].split(":").map(Number);
 
-    const period = hours >= 12 ? "م" : "ص";
+    const period = currentLanguage === "ar"
+        ? (hours >= 12 ? "م" : "ص")
+        : (hours >= 12 ? "PM" : "AM");
+
     const hour12 = hours % 12 || 12;
 
     return `${hour12}:${String(minutes).padStart(2, "0")} ${period}`;
@@ -502,7 +627,10 @@ const qiblaDirection = document.getElementById("qiblaDirection");
 
 qiblaBtn.addEventListener("click", function () {
 
-    qiblaText.textContent = "جاري تحديد اتجاه القبلة...";
+qiblaText.textContent = prayerText(
+    "جاري تحديد اتجاه القبلة...",
+    "Calculating Qibla direction..."
+);
 
     navigator.geolocation.getCurrentPosition(
         function (position) {
@@ -531,12 +659,18 @@ qiblaBtn.addEventListener("click", function () {
             qiblaDirection.textContent = angle.toFixed(1) + "°";
 
             qiblaText.textContent =
-                "اتجاه القبلة بالنسبة للشمال: " + angle.toFixed(1) + " درجة";
+qiblaText.textContent =
+    currentLanguage === "ar"
+        ? "اتجاه القبلة بالنسبة للشمال: " + angle.toFixed(1) + " درجة"
+        : "Qibla direction from North: " + angle.toFixed(1) + " degrees";
         },
 
         function () {
             qiblaText.textContent =
-                "تعذر تحديد موقعك. اسمح للمتصفح بالوصول للموقع.";
+            qiblaText.textContent = prayerText(
+    "تعذر تحديد موقعك. اسمح للمتصفح بالوصول للموقع.",
+    "Unable to detect your location. Please allow location access."
+);
         }
     );
 
@@ -565,14 +699,22 @@ async function loadHijriDate() {
 
         const hijri = result.data.hijri;
 
-        hijriDate.textContent =
-            hijri.day + " " +
-            hijri.month.ar + " " +
-            hijri.year + " هـ";
+const monthName = currentLanguage === "ar"
+    ? hijri.month.ar
+    : hijri.month.en;
 
-    } catch (error) {
-        hijriDate.textContent = "تعذر تحميل التاريخ الهجري";
-    }
+hijriDate.textContent =
+    hijri.day + " " +
+    monthName + " " +
+    hijri.year +
+    (currentLanguage === "ar" ? " هـ" : " AH");
+
+} catch (error) {
+    hijriDate.textContent = prayerText(
+        "تعذر تحميل التاريخ الهجري",
+        "Unable to load Hijri date"
+    );
+}
 }
 
 loadHijriDate();
@@ -587,7 +729,10 @@ let prayerAlertSent = false;
 prayerAlertBtn.addEventListener("click", async function () {
 
     if (!("Notification" in window)) {
-        alertStatus.textContent = "المتصفح لا يدعم التنبيهات.";
+        alertStatus.textContent = prayerText(
+    "المتصفح لا يدعم التنبيهات.",
+    "Your browser does not support notifications."
+);
         return;
     }
 
@@ -595,9 +740,15 @@ prayerAlertBtn.addEventListener("click", async function () {
 
     if (permission === "granted") {
         prayerAlertsEnabled = true;
-        alertStatus.textContent = "تم تفعيل تنبيهات الصلاة ✅";
+        alertStatus.textContent = prayerText(
+    "تم تفعيل تنبيهات الصلاة ✅",
+    "Prayer notifications enabled ✅"
+);
     } else {
-        alertStatus.textContent = "لم يتم السماح بالتنبيهات.";
+        alertStatus.textContent = prayerText(
+    "لم يتم السماح بالتنبيهات.",
+    "Notifications permission was not granted."
+);
     }
 });
 // نظام اللغة العربية والإنجليزية
@@ -618,14 +769,13 @@ const translations = {
     }
 };
 
-let currentLanguage = localStorage.getItem("noorLanguage") || "ar";
 
 function changeLanguage() {
     currentLanguage = currentLanguage === "ar" ? "en" : "ar";
     localStorage.setItem("noorLanguage", currentLanguage);
     applyLanguage();
+    updateSurahList();
 }
-
 function applyLanguage() {
     const isArabic = currentLanguage === "ar";
     document.documentElement.lang = currentLanguage;
@@ -707,3 +857,6 @@ function translateMore() {
 document.getElementById("languageBtn").addEventListener("click", translateMore);
 
 translateMore();
+function prayerText(arabic, english) {
+    return currentLanguage === "ar" ? arabic : english;
+}
