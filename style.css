@@ -248,3 +248,35 @@ footer {
     font-size: 25px;
     margin: 20px 0;
 }
+#allahNamesGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.allah-name-card {
+    background: #0b2e24;
+    border: 1px solid #c9a44c;
+    border-radius: 12px;
+    padding: 15px 8px;
+    text-align: center;
+    color: #f2d27a;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.allah-name-card:hover {
+    transform: translateY(-4px);
+    background: #164536;
+}
+
+.allah-name-card h3 {
+    color: #f2d27a;
+    margin-bottom: 8px;
+}
+
+.allah-name-card p {
+    color: white;
+    font-size: 13px;
+}

@@ -869,3 +869,31 @@ if ("serviceWorker" in navigator) {
             });
     });
 }
+const allahNames = [
+    ["الرَّحْمَن", "واسع الرحمة"],
+    ["الرَّحِيم", "كثير الرحمة بعباده"],
+    ["الْمَلِك", "مالك كل شيء"],
+    ["الْقُدُّوس", "المنزه عن كل نقص"],
+    ["السَّلَام", "المنزه عن العيوب"],
+    ["الْمُؤْمِن", "الذي يؤمّن عباده"],
+    ["الْمُهَيْمِن", "الرقيب على كل شيء"],
+    ["الْعَزِيز", "الغالب الذي لا يُغلب"],
+    ["الْجَبَّار", "العظيم الذي يجبر عباده"],
+    ["الْمُتَكَبِّر", "المتعالي عن صفات الخلق"]
+];
+
+const allahNamesGrid = document.getElementById("allahNamesGrid");
+
+if (allahNamesGrid) {
+    allahNames.forEach(function(item) {
+        const card = document.createElement("div");
+        card.className = "allah-name-card";
+
+        card.innerHTML = `
+            <h3>${item[0]}</h3>
+            <p>${item[1]}</p>
+        `;
+
+        allahNamesGrid.appendChild(card);
+    });
+}
