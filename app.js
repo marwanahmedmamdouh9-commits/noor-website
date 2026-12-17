@@ -969,7 +969,7 @@ const allahNames = [
 ["الرَّشِيد", "الذي يرشد عباده"],
 ["الصَّبُور", "الذي لا يعجل بالعقوبة"]
 ];
-
+console.log("عدد الأسماء:", allahNames.length);
 const allahNamesGrid = document.getElementById("allahNamesGrid");
 
 if (allahNamesGrid) {
